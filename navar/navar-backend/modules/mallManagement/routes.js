@@ -194,12 +194,13 @@ function createMallService(supabase) {
 			description: mall.MALL_DESCRIPTION,
 			majorBeacons: mall.MALL_BEACON_MAJOR,
 			floors: mall.MALL_FLOOR_COUNT || quoteFloors.length,
-			storeCount: capacity.storeCount ?? mall.QUOTED_STORE_COUNT ?? null,
-			tenantCount: capacity.tenantCount ?? mall.QUOTED_TENANT_COUNT ?? null,
+			storeCount: capacity.storeCount ?? null,
+			tenantCount: capacity.tenantCount ?? null,
 			storeCapacity: capacity.totalCapacity ?? null,
 			onboardingQuoteId: capacity.quoteId ?? null,
+			onboardingQuoteEditable: capacity.quoteCapacityEditable === true,
 			approvedExtraStalls: capacity.approvedExtraStalls || 0,
-			initialPreferredTier: mall.INITIAL_TIER_KEY ? mall.INITIAL_TIER_KEY[0].toUpperCase() + mall.INITIAL_TIER_KEY.slice(1) : '',
+			initialPreferredTier: capacity.preferredTier ? displayStatus(capacity.preferredTier) : '',
 			floorDetails: floors.length?floors.map(floor => ({ id: floor.FLOOR_ID, floorNo: String(floor.FLOOR_NUM), label: floor.FLOOR_LABEL, floorAreaSqm: String(floor.FLOOR_AREA_SQM ?? quoteFloors.find(f=>Number(f.floorNum)===Number(floor.FLOOR_NUM))?.areaSqm ?? '') })):quoteFloors.map((floor,index)=>({floorNo:String(floor.floorNum??index+1),label:`Floor ${floor.floorNum??index+1}`,floorAreaSqm:String(floor.areaSqm??'')})),
 			operatingHours: hours.reduce((groups, hour) => {
 				const existing = groups.find(group => group.open === hour.OPTHRS_OPEN_TIME && group.close === hour.OPTHRS_CLOSE_TIME && group.closed === hour.OPTHRS_IS_CLOSED)
@@ -293,7 +294,7 @@ function createMallService(supabase) {
 		if(capacityState.error)throw capacityState.error
 		const configuredStores=Number(payload.storeCount??capacityState.data?.storeCount),configuredTenants=Number(payload.tenantCount??capacityState.data?.tenantCount)
 		if(!Number.isSafeInteger(configuredStores)||configuredStores<1||!Number.isSafeInteger(configuredTenants)||configuredTenants<0||configuredTenants>configuredStores)return reply.code(400).send({message:'Enter a positive store count and a tenant count from zero to the store count.'})
-		if(capacityState.data?.quoteId&&(configuredStores!==capacityState.data.storeCount||configuredTenants!==capacityState.data.tenantCount))return reply.code(409).send({message:'Store and tenant counts are defined by the linked onboarding quote. Request an approved expansion to increase capacity.'})
+		if(capacityState.data?.quoteId&&!capacityState.data.quoteCapacityEditable&&(configuredStores!==capacityState.data.storeCount||configuredTenants!==capacityState.data.tenantCount))return reply.code(409).send({message:'Store and tenant counts are defined by the linked onboarding quote. Request an approved expansion to increase capacity.'})
 		if(mallId){const used=await supabase.from('store').select('store_id',{count:'exact',head:true}).eq('mall_id',mallId).or('store_status.neq.inactive,store_status.is.null');if(used.error)throw used.error;if(used.count>configuredStores+Number(capacityState.data?.approvedExtraStalls||0))return reply.code(409).send({message:'The store capacity cannot be lower than the current total of active stores and stalls.'})}
 		const mallData = {
 			MALL_NAME: payload.name,
@@ -305,12 +306,9 @@ function createMallService(supabase) {
 			MALL_LATITUDE: payload.latitude == null ? null : Number(payload.latitude),
 			MALL_LONGITUDE: payload.longitude == null ? null : Number(payload.longitude),
 			MALL_FLOOR_COUNT: requestedFloorCount,
-			QUOTED_STORE_COUNT: configuredStores,
-			QUOTED_TENANT_COUNT: configuredTenants,
 			MALL_DESCRIPTION: payload.description || null,
 			MALL_BEACON_MAJOR: Number(payload.majorBeacons),
 			MALL_UPDATED_AT: timestamp,
-			INITIAL_TIER_KEY: payload.agreementType ? String(payload.agreementType).toLowerCase() : null,
 		}
 		if (mallData.MALL_BEACON_MAJOR < 1 || !Number.isInteger(mallData.MALL_BEACON_MAJOR)) return reply.code(400).send({ message: 'Beacon major must be a positive integer.' })
 		let majorQuery = supabase.from('mall').select('mall_id').eq('mall_beacon_major', mallData.MALL_BEACON_MAJOR)
@@ -423,6 +421,8 @@ function createMallService(supabase) {
 			const hours = await supabase.from('operating_hours').insert(hourRows.map(lowerKeys))
 			if (hours.error) { request.log.error({ code: hours.error.code }, 'Operating hours save failed'); return reply.code(400).send({ message: 'Unable to save mall.' }) }
 		}
+		const quoteSave=await supabase.rpc('save_mall_quote_capacity',{p_mall:Number(id),p_stores:configuredStores,p_tenants:configuredTenants,p_tier:payload.agreementType?String(payload.agreementType).toLowerCase():null,p_actor:request.admin.id})
+		if(quoteSave.error)throw quoteSave.error
 		const savedMall = await getMall(id)
 		await recordAudit(supabase, request, {
 			module: 'mall_management', action: mallId ? 'mall_updated' : 'mall_created', mallId: id,
