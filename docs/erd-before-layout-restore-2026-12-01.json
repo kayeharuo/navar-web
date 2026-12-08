@@ -1,0 +1,1804 @@
+{
+  "pages": [
+    {
+      "id": "0_0",
+      "title": "Page 1",
+      "current": true,
+      "isMaster": false,
+      "contentType": "freeform"
+    }
+  ],
+  "entities": [
+    {
+      "id": "bm8Q0mJq.FmZ",
+      "name": "INQUIRY_ACTIVITY",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 19897,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "8LJsA2Ry0Mph",
+      "name": "STALL",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 15400,
+        "y": 9026,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": "nm8Qg0UFdeH7",
+      "name": "NAVAR_RATE_CARD",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 17207,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": "mm8QAG7oTyhq",
+      "name": "MALL_INVITATION_TENANT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 2,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 5500,
+        "y": 30123,
+        "w": 800,
+        "h": 114
+      }
+    },
+    {
+      "id": "mm8QBiK5ojLb",
+      "name": "NODE_MAP_SNAPSHOT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 15500,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "zm8Qy~MfEESQ",
+      "name": "MALL_BILLING_INFORMATION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 27932.5,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "_ncFNO3NxpTz",
+      "name": "EMAIL_LOG",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 18,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 24574,
+        "w": 800,
+        "h": 706
+      }
+    },
+    {
+      "id": "poQNaQe8v4pW",
+      "name": "OPERATING_HOURS",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 11,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 21995,
+        "w": 800,
+        "h": 447
+      }
+    },
+    {
+      "id": "mm8QHlIjv.g4",
+      "name": "MALL_ACCOUNT_INVITATION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 23,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 17672,
+        "w": 800,
+        "h": 891
+      }
+    },
+    {
+      "id": "jt7LqZZAoMpw",
+      "name": "NOTIF_PREFERENCE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 4,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 12100,
+        "y": 3028,
+        "w": 800,
+        "h": 188
+      }
+    },
+    {
+      "id": "vOKUn~26ykws",
+      "name": "NAVIGATION_PLAN",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 9900,
+        "y": 2211.5,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": "bm8QhdE9FmF6",
+      "name": "INQUIRY_NOTE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 20491.5,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "nm8Qwx238OmJ",
+      "name": "THREAD_ADMIN_READ",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 4,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 17225.5,
+        "w": 800,
+        "h": 188
+      }
+    },
+    {
+      "id": "bm8QctnEgOlv",
+      "name": "INQUIRY_INBOX_CURSOR",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 4,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 16500,
+        "y": 650,
+        "w": 800,
+        "h": 188
+      }
+    },
+    {
+      "id": "nm8QbmQK.Yw6",
+      "name": "NODE_MAP_EDITOR_IDENTITY",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 3,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 9900,
+        "y": 9750,
+        "w": 800,
+        "h": 151
+      }
+    },
+    {
+      "id": "vWHsR~KsJJDx",
+      "name": "BATTERY",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 6600,
+        "y": 0,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": "bm8Q4Tzvk8Jo",
+      "name": "INQUIRY_READ_RECEIPT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 4,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 19934,
+        "w": 800,
+        "h": 188
+      }
+    },
+    {
+      "id": "lJVE28K2ikan",
+      "name": "USER_SESSION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 12100,
+        "y": 4439,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "am8QwASeet15",
+      "name": "STALL_EXPANSION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 12,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 9900,
+        "y": 7615,
+        "w": 800,
+        "h": 484
+      }
+    },
+    {
+      "id": "F0PF8k~PE3E-",
+      "name": "BRAND",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 8,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 13200,
+        "y": 7020.5,
+        "w": 800,
+        "h": 336
+      }
+    },
+    {
+      "id": "nm8QiDW3GBuv",
+      "name": "STALL_EXPANSION_EVENT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 11000,
+        "y": 7744.5,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": ".p8QRZc-4.d8",
+      "name": "ADMIN_NOTIFICATION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 18,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 26281,
+        "w": 800,
+        "h": 706
+      }
+    },
+    {
+      "id": "zm8Ql3ldP.5Y",
+      "name": "SUBSCRIPTION_TEST_PAYMENT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 19117.5,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": "PqcFuYmyvwz0",
+      "name": "AUDIT_LOG",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 14,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 11087,
+        "w": 800,
+        "h": 558
+      }
+    },
+    {
+      "id": "_GaF3eMIR02_",
+      "name": "THREAD",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 7700,
+        "y": 9694.5,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "nm8Q5pyPh5jc",
+      "name": "MALL_ONBOARDING",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 21,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 23517,
+        "w": 800,
+        "h": 817
+      }
+    },
+    {
+      "id": "_p8QhqEVU2.2",
+      "name": "STORE_PAYMENT_METHOD",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 30736,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": "3d0G~gi~.zPL",
+      "name": "WALLET",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 4,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 12100,
+        "y": 8468.5,
+        "w": 800,
+        "h": 188
+      }
+    },
+    {
+      "id": "_p8QI6hQANt1",
+      "name": "ADMIN_PASSWORD_REQUEST",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 31201,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": "mm8QEry4P0JI",
+      "name": "TENANT_ACCOUNT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 5500,
+        "y": 29288,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "elaFhCy~J0r3",
+      "name": "AR_DEVELOPMENT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 13,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 8800,
+        "y": 9565,
+        "w": 800,
+        "h": 521
+      }
+    },
+    {
+      "id": "bm8QWCd5FBAG",
+      "name": "MALL_PAYMENT_CHECKOUT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 19080.5,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": "bm8QHv1GwIgK",
+      "name": "PROMOTION_EMAIL_BLAST",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 11,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 14300,
+        "y": 3733.5,
+        "w": 800,
+        "h": 447
+      }
+    },
+    {
+      "id": "QY4L5sTTCfjl",
+      "name": "BEACON",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 12,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 5500,
+        "y": 6259.5,
+        "w": 800,
+        "h": 484
+      }
+    },
+    {
+      "id": "_p8Qt2xeTrCh",
+      "name": "MALL_ADMIN_ACCOUNT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 4,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 21197,
+        "w": 800,
+        "h": 188
+      }
+    },
+    {
+      "id": "uLaF9tD9Kdnz",
+      "name": "THREAD_MESSAGE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 13663.5,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "zm8QAg5CALq_",
+      "name": "MALL_SERVICE_REQUEST",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 20,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 17727.5,
+        "w": 800,
+        "h": 780
+      }
+    },
+    {
+      "id": "DslP_QgJEQxw",
+      "name": "USER_MALL_VISIT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 12100,
+        "y": 1654,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": "mg0GuiqGbO7A",
+      "name": "PAYMENT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 11,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 13200,
+        "y": 8339,
+        "w": 800,
+        "h": 447
+      }
+    },
+    {
+      "id": "nrwEGMyb1h_X",
+      "name": "STORE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 16,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 29864,
+        "w": 800,
+        "h": 632
+      }
+    },
+    {
+      "id": "6n8L80DgRqj9",
+      "name": "BEACON_TICKET_LOG",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 9044.5,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "zm8QIe3T_u2U",
+      "name": "ONBOARDING_QUOTE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 21,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 16150,
+        "w": 800,
+        "h": 817
+      }
+    },
+    {
+      "id": "AuwEenmKoyyw",
+      "name": "NAVIGATION_SESSION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 13,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 8800,
+        "y": 4941,
+        "w": 800,
+        "h": 521
+      }
+    },
+    {
+      "id": "v0~EE.qMcsUi",
+      "name": "APPLICATION_ENTRY_POINT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 11000,
+        "y": 11216.5,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": "bm8QXZJ0Tx9o",
+      "name": "MAP_APPLICATION_FLOOR_SOURCE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 11000,
+        "y": 12421.5,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": "bpwE33z2e9xo",
+      "name": "MALL",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 19,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 27692,
+        "w": 800,
+        "h": 743
+      }
+    },
+    {
+      "id": "1YBRsn03Wr8W",
+      "name": "BEACON_NODE_ASSIGNMENT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 6600,
+        "y": 6370.5,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "zm8QLSixnQYM",
+      "name": "APPLICATION_REVIEW_HISTORY",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 9,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 10400,
+        "w": 800,
+        "h": 373
+      }
+    },
+    {
+      "id": "sqbElFZgHFjk",
+      "name": "THREAD_MESSAGE_ATTACHMENT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 8,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 0,
+        "y": 13626.5,
+        "w": 800,
+        "h": 336
+      }
+    },
+    {
+      "id": "bm8QLI4z2VcX",
+      "name": "STALL_EXPANSION_ITEM",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 9,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 12100,
+        "y": 7002,
+        "w": 800,
+        "h": 373
+      }
+    },
+    {
+      "id": "nctQu4und0T~",
+      "name": "STORE_VISIT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 12100,
+        "y": 1189,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": "Sp.E3aZatGSF",
+      "name": "ADMIN",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 18,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 2200,
+        "y": 14406,
+        "w": 800,
+        "h": 706
+      }
+    },
+    {
+      "id": "IGYG1__esuy_",
+      "name": "INQUIRY",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 25,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 21736,
+        "w": 800,
+        "h": 965
+      }
+    },
+    {
+      "id": "iNIvxM.Xn2PM",
+      "name": "AUTH.USERS",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 1,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 31312,
+        "w": 800,
+        "h": 77
+      }
+    },
+    {
+      "id": "zm8Qq82SG36k",
+      "name": "INQUIRY_PORTAL_ACCESS",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 4,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 5500,
+        "y": 22124.5,
+        "w": 800,
+        "h": 188
+      }
+    },
+    {
+      "id": "SBUE~YrbALKs",
+      "name": "FLOOR",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 11,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 6600,
+        "y": 14535.5,
+        "w": 800,
+        "h": 447
+      }
+    },
+    {
+      "id": "5~hMu3fuDA48",
+      "name": "BEACON_SCAN_LOG",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 6352,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": "DAwE8n30ru~m",
+      "name": "UNIT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 8800,
+        "y": 5702,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": "ZvkMHHfrALfG",
+      "name": "FLOOR_CALIBRATION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 13,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 9900,
+        "y": 10326,
+        "w": 800,
+        "h": 521
+      }
+    },
+    {
+      "id": "4H8LyQRGGnMb",
+      "name": "NOTIFICATION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 14,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 15352,
+        "w": 800,
+        "h": 558
+      }
+    },
+    {
+      "id": "InUEnObL1.sk",
+      "name": "ACCESSIBILITY_PREFERENCE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 12100,
+        "y": 2174.5,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": "zm8QTdq8U~6b",
+      "name": "ONBOARDING_QUOTE_FLOOR",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 16409,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": "am8Qurwz5CVG",
+      "name": "AGREEMENT_VERSIONS",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 4,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 16500,
+        "y": 55.5,
+        "w": 800,
+        "h": 188
+      }
+    },
+    {
+      "id": "xQKUUSJPXNot",
+      "name": "NAVIGATION_PLAN_DESTINATION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 8,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 8800,
+        "y": 2156,
+        "w": 800,
+        "h": 336
+      }
+    },
+    {
+      "id": "SU-L516vCEwc",
+      "name": "TENANT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 10,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 29214,
+        "w": 800,
+        "h": 410
+      }
+    },
+    {
+      "id": "oEUEM6AUf7oG",
+      "name": "EDGE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 10,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 8800,
+        "y": 539,
+        "w": 800,
+        "h": 410
+      }
+    },
+    {
+      "id": "aIJsfde1R5Xa",
+      "name": "STALL_FLOOR_PLAN",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 15400,
+        "y": 8431.5,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "xjtQGzgB-b~8",
+      "name": "PROMOTION_INTERACTION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 6,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 12100,
+        "y": 3826,
+        "w": 800,
+        "h": 262
+      }
+    },
+    {
+      "id": "kowEEcATvFDK",
+      "name": "APP_USER",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 10,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 11000,
+        "y": 2119,
+        "w": 800,
+        "h": 410
+      }
+    },
+    {
+      "id": "Va~E8NOUi2Ye",
+      "name": "APPLICATION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 12,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 9900,
+        "y": 12292,
+        "w": 800,
+        "h": 484
+      }
+    },
+    {
+      "id": "ZPYGZix0CQlf",
+      "name": "SUBSCRIPTION_TIER",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 34,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 0,
+        "y": 11885,
+        "w": 800,
+        "h": 1298
+      }
+    },
+    {
+      "id": "I1.Lj27Xr4v3",
+      "name": "TRANSACTION_HISTORY",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 8,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 11000,
+        "y": 8394.5,
+        "w": 800,
+        "h": 336
+      }
+    },
+    {
+      "id": "zm8QUR3tYD6T",
+      "name": "MALL_PAYMONGO_CUSTOMER",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 27227,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": "dEbF7WfOi66P",
+      "name": "CONTRACT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 30,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 11959,
+        "w": 800,
+        "h": 1150
+      }
+    },
+    {
+      "id": "WkJsWdYYq22a",
+      "name": "STALL_APPLICATION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 5,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 14300,
+        "y": 8450,
+        "w": 800,
+        "h": 225
+      }
+    },
+    {
+      "id": "Mb8Lw6lf4R.a",
+      "name": "BEACON_TICKET",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 13,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 6241,
+        "w": 800,
+        "h": 521
+      }
+    },
+    {
+      "id": "jt7LKpKwhUrP",
+      "name": "SYSTEM_SETTINGS",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 3,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 16500,
+        "y": 1226,
+        "w": 800,
+        "h": 151
+      }
+    },
+    {
+      "id": "nm8Q4~sAyXTo",
+      "name": "ADMIN_ACCOUNT_EMAIL_ATTEMPT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 2,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 1100,
+        "y": 9768.5,
+        "w": 800,
+        "h": 114
+      }
+    },
+    {
+      "id": "ITbF8D5J_tK5",
+      "name": "SUSPENSION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 11,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 20399,
+        "w": 800,
+        "h": 447
+      }
+    },
+    {
+      "id": "ZxUEBJ7RYweD",
+      "name": "NODE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 18,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 7700,
+        "y": 2769,
+        "w": 800,
+        "h": 706
+      }
+    },
+    {
+      "id": "mm8QF744x7fc",
+      "name": "INQUIRY_CORRECTION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 10,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 5500,
+        "y": 21086,
+        "w": 800,
+        "h": 410
+      }
+    },
+    {
+      "id": "3i~EqqvgC9p3",
+      "name": "APPLICATION_FLOOR_PLAN",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 19,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 11000,
+        "y": 13423,
+        "w": 800,
+        "h": 743
+      }
+    },
+    {
+      "id": "zm8Q97-ZM-BS",
+      "name": "TRANSITION_GROUP",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 4,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 8800,
+        "y": 6407.5,
+        "w": 800,
+        "h": 188
+      }
+    },
+    {
+      "id": "zm8QD4lH0lAh",
+      "name": "INQUIRY_SUBMISSION_DETAILS",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 8,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 5500,
+        "y": 22941,
+        "w": 800,
+        "h": 336
+      }
+    },
+    {
+      "id": "zm8QCsCoP.4y",
+      "name": "SUBSCRIPTION_EVENT",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 7,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 4400,
+        "y": 28675,
+        "w": 800,
+        "h": 299
+      }
+    },
+    {
+      "id": ".p8QENYlRBPe",
+      "name": "CONTRACT_PAYMENT_REQUEST",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 22,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 18803,
+        "w": 800,
+        "h": 854
+      }
+    },
+    {
+      "id": "am8Q0Zn8714i",
+      "name": "STALL_EXPANSION_FLOOR",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 9,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 11000,
+        "y": 7002,
+        "w": 800,
+        "h": 373
+      }
+    },
+    {
+      "id": "UMYGsHhl~72C",
+      "name": "INQUIRY_MESSAGE",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 13,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 3300,
+        "y": 25520,
+        "w": 800,
+        "h": 521
+      }
+    },
+    {
+      "id": "mT-LVzptCxbz",
+      "name": "PROMOTION",
+      "className": "ERDEntityBlock2",
+      "variant": "keyField",
+      "fieldCount": 12,
+      "collapsed": false,
+      "boundingBox": {
+        "x": 13200,
+        "y": 3715,
+        "w": 800,
+        "h": 484
+      }
+    }
+  ],
+  "relationships": 188,
+  "inspected": [
+    {
+      "id": "bm8Q0mJq.FmZ",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "8LJsA2Ry0Mph",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "nm8Qg0UFdeH7",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "mm8QAG7oTyhq",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "mm8QBiK5ojLb",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8Qy~MfEESQ",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "_ncFNO3NxpTz",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "poQNaQe8v4pW",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "mm8QHlIjv.g4",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "jt7LqZZAoMpw",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "vOKUn~26ykws",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "bm8QhdE9FmF6",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "nm8Qwx238OmJ",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "bm8QctnEgOlv",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "nm8QbmQK.Yw6",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "vWHsR~KsJJDx",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "bm8Q4Tzvk8Jo",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "lJVE28K2ikan",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "am8QwASeet15",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "F0PF8k~PE3E-",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "nm8QiDW3GBuv",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": ".p8QRZc-4.d8",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8Ql3ldP.5Y",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "PqcFuYmyvwz0",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "_GaF3eMIR02_",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "nm8Q5pyPh5jc",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "_p8QhqEVU2.2",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "3d0G~gi~.zPL",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "_p8QI6hQANt1",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "mm8QEry4P0JI",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "elaFhCy~J0r3",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "bm8QWCd5FBAG",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "bm8QHv1GwIgK",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "QY4L5sTTCfjl",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "_p8Qt2xeTrCh",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "uLaF9tD9Kdnz",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8QAg5CALq_",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "DslP_QgJEQxw",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "mg0GuiqGbO7A",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "nrwEGMyb1h_X",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "6n8L80DgRqj9",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8QIe3T_u2U",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "AuwEenmKoyyw",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "v0~EE.qMcsUi",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "bm8QXZJ0Tx9o",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "bpwE33z2e9xo",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "1YBRsn03Wr8W",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8QLSixnQYM",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "sqbElFZgHFjk",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "bm8QLI4z2VcX",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "nctQu4und0T~",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "Sp.E3aZatGSF",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "IGYG1__esuy_",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "iNIvxM.Xn2PM",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8Qq82SG36k",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "SBUE~YrbALKs",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "5~hMu3fuDA48",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "DAwE8n30ru~m",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "ZvkMHHfrALfG",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "4H8LyQRGGnMb",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "InUEnObL1.sk",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8QTdq8U~6b",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "am8Qurwz5CVG",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "xQKUUSJPXNot",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "SU-L516vCEwc",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "oEUEM6AUf7oG",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "aIJsfde1R5Xa",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "xjtQGzgB-b~8",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "kowEEcATvFDK",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "Va~E8NOUi2Ye",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "ZPYGZix0CQlf",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "I1.Lj27Xr4v3",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8QUR3tYD6T",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "dEbF7WfOi66P",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "WkJsWdYYq22a",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "Mb8Lw6lf4R.a",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "jt7LKpKwhUrP",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "nm8Q4~sAyXTo",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "ITbF8D5J_tK5",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "ZxUEBJ7RYweD",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "mm8QF744x7fc",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "3i~EqqvgC9p3",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8Q97-ZM-BS",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8QD4lH0lAh",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "zm8QCsCoP.4y",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": ".p8QENYlRBPe",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "am8Q0Zn8714i",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "UMYGsHhl~72C",
+      "locked": {
+        "locked": false
+      }
+    },
+    {
+      "id": "mT-LVzptCxbz",
+      "locked": {
+        "locked": false
+      }
+    }
+  ],
+  "otherItems": [
+    {
+      "id": "0_0",
+      "items": [
+        "Kw8Q9xCLjvM_"
+      ]
+    }
+  ]
+}

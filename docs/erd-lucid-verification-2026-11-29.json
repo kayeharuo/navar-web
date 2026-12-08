@@ -1,0 +1,34 @@
+{
+  "documentId": "eeb3a9cf-6e48-40eb-bef3-4c896371bfd7",
+  "url": "https://lucid.app/lucidchart/eeb3a9cf-6e48-40eb-bef3-4c896371bfd7/edit",
+  "date": "2026-11-29",
+  "publicTables": 88,
+  "identityReferences": [
+    "auth.users.id"
+  ],
+  "relationships": 188,
+  "foreignKeysCovered": 191,
+  "subsumedForeignKeys": [
+    "fk_edge_start_node_id",
+    "fk_edge_end_node_id",
+    "fk_beacon_node_assignment_node_id"
+  ],
+  "lineWidthPx": 5,
+  "font": "Inter",
+  "fontSizePt": 10,
+  "identifyingRule": "Parent foreign-key columns are part of child primary key: solid. Other relationships: dashed.",
+  "cardinalityRule": "Parent endpoint: 0..1 if FK nullable, exactly 1 otherwise. Child endpoint: 0..1 if FK unique, 0..many otherwise. No unconditional minimum of one child is implied by a foreign key.",
+  "validation": {
+    "issues": [],
+    "missingIds": []
+  },
+  "fieldMismatches": 0,
+  "relationshipMismatches": 0,
+  "fontIssues": [],
+  "notes": [
+    "system_settings retained in database and ERD; no foreign key invented.",
+    "Private maintenance/archive tables omitted.",
+    "Dense overview still has shared connector segments; line jumps enabled.",
+    "Sample PNG export inspected successfully."
+  ]
+}

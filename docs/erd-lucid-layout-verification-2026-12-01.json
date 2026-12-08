@@ -1,0 +1,540 @@
+{
+  "documentId": "eeb3a9cf-6e48-40eb-bef3-4c896371bfd7",
+  "date": "2026-12-01",
+  "originalTables": 56,
+  "originalTablesAdjusted": 18,
+  "maxOriginalShiftPx": 204.61837930530055,
+  "newTablesRepositioned": 33,
+  "tables": 89,
+  "relationships": 188,
+  "relationshipLineWidthPx": 5,
+  "newTableWidthPx": 650,
+  "notes": [
+    "Preserved the restored arrangement; applied local overlap separation, not whole-document auto-layout.",
+    "New tables placed near related original sections using collision checks.",
+    "Six original table widths grew by 7–27 px to retain uniform Inter 10 pt text instead of auto-shrinking.",
+    "Verified zero table overlaps, text overflow, disconnected endpoints or label collisions.",
+    "Dense connector crossings/shared segments remain; table cards are placed in front of connectors.",
+    "No database changes."
+  ],
+  "originalMoves": [
+    {
+      "id": "_ncFNO3NxpTz",
+      "name": "EMAIL_LOG",
+      "from": {
+        "x": 3120,
+        "y": 920,
+        "w": 420,
+        "h": 706
+      },
+      "to": {
+        "x": 3120,
+        "y": 811.1083333333335
+      }
+    },
+    {
+      "id": "PqcFuYmyvwz0",
+      "name": "AUDIT_LOG",
+      "from": {
+        "x": 3140,
+        "y": 1420,
+        "w": 420,
+        "h": 558
+      },
+      "to": {
+        "x": 3140,
+        "y": 1529.113356319317
+      }
+    },
+    {
+      "id": "elaFhCy~J0r3",
+      "name": "AR_DEVELOPMENT",
+      "from": {
+        "x": 1229,
+        "y": 20,
+        "w": 520,
+        "h": 521
+      },
+      "to": {
+        "x": 1229,
+        "y": -28.021428571428565
+      }
+    },
+    {
+      "id": "_p8Qt2xeTrCh",
+      "name": "MALL_ADMIN_ACCOUNT",
+      "from": {
+        "x": 3000,
+        "y": -660,
+        "w": 450.1073872421266,
+        "h": 188
+      },
+      "to": {
+        "x": 3000,
+        "y": -713.951712638634
+      }
+    },
+    {
+      "id": "v0~EE.qMcsUi",
+      "name": "APPLICATION_ENTRY_POINT",
+      "from": {
+        "x": 1620,
+        "y": 1440,
+        "w": 440,
+        "h": 299
+      },
+      "to": {
+        "x": 1620,
+        "y": 1505.775
+      }
+    },
+    {
+      "id": "bpwE33z2e9xo",
+      "name": "MALL",
+      "from": {
+        "x": 520,
+        "y": -80,
+        "w": 370,
+        "h": 743
+      },
+      "to": {
+        "x": 520,
+        "y": -90.52116993126445
+      }
+    },
+    {
+      "id": "1YBRsn03Wr8W",
+      "name": "BEACON_NODE_ASSIGNMENT",
+      "from": {
+        "x": 460,
+        "y": 995,
+        "w": 400,
+        "h": 262
+      },
+      "to": {
+        "x": 460,
+        "y": 1123.5327437800465
+      }
+    },
+    {
+      "id": "sqbElFZgHFjk",
+      "name": "THREAD_MESSAGE_ATTACHMENT",
+      "from": {
+        "x": 3220,
+        "y": 480,
+        "w": 680,
+        "h": 336
+      },
+      "to": {
+        "x": 3220,
+        "y": 463.0583333333335
+      }
+    },
+    {
+      "id": "IGYG1__esuy_",
+      "name": "INQUIRY",
+      "from": {
+        "x": 3280,
+        "y": -380,
+        "w": 440,
+        "h": 965
+      },
+      "to": {
+        "x": 3280,
+        "y": -513.9466896526501
+      }
+    },
+    {
+      "id": "SBUE~YrbALKs",
+      "name": "FLOOR",
+      "from": {
+        "x": 500,
+        "y": 680,
+        "w": 400,
+        "h": 447
+      },
+      "to": {
+        "x": 500,
+        "y": 664.5134679725059
+      }
+    },
+    {
+      "id": "oEUEM6AUf7oG",
+      "name": "EDGE",
+      "from": {
+        "x": -325.19897305473387,
+        "y": 1152,
+        "w": 345.19897305473387,
+        "h": 410
+      },
+      "to": {
+        "x": -369.81325876901957,
+        "y": 1152
+      }
+    },
+    {
+      "id": "Va~E8NOUi2Ye",
+      "name": "APPLICATION",
+      "from": {
+        "x": 1060,
+        "y": 441,
+        "w": 520,
+        "h": 484
+      },
+      "to": {
+        "x": 1054.4875,
+        "y": 505.0285714285714
+      }
+    },
+    {
+      "id": "dEbF7WfOi66P",
+      "name": "CONTRACT",
+      "from": {
+        "x": 2400,
+        "y": 860,
+        "w": 520,
+        "h": 1150
+      },
+      "to": {
+        "x": 2400,
+        "y": 831.59
+      }
+    },
+    {
+      "id": "WkJsWdYYq22a",
+      "name": "STALL_APPLICATION",
+      "from": {
+        "x": 444,
+        "y": 1380,
+        "w": 400,
+        "h": 225
+      },
+      "to": {
+        "x": 444,
+        "y": 1397.5827437800465
+      }
+    },
+    {
+      "id": "ITbF8D5J_tK5",
+      "name": "SUSPENSION",
+      "from": {
+        "x": 2480,
+        "y": 1880,
+        "w": 500,
+        "h": 447
+      },
+      "to": {
+        "x": 2480,
+        "y": 1993.64
+      }
+    },
+    {
+      "id": "ZxUEBJ7RYweD",
+      "name": "NODE",
+      "from": {
+        "x": -20,
+        "y": 488,
+        "w": 420,
+        "h": 706
+      },
+      "to": {
+        "x": -12.564285714285715,
+        "y": 488
+      }
+    },
+    {
+      "id": "3i~EqqvgC9p3",
+      "name": "APPLICATION_FLOOR_PLAN",
+      "from": {
+        "x": 1570,
+        "y": 816.5,
+        "w": 540,
+        "h": 743
+      },
+      "to": {
+        "x": 1586.5375,
+        "y": 750.725
+      }
+    },
+    {
+      "id": ".p8QENYlRBPe",
+      "name": "CONTRACT_PAYMENT_REQUEST",
+      "from": {
+        "x": 3120,
+        "y": 1894.5,
+        "w": 520,
+        "h": 854
+      },
+      "to": {
+        "x": 3120,
+        "y": 2099.1183793053006
+      }
+    }
+  ],
+  "newTables": [
+    {
+      "id": "mm8QHlIjv.g4",
+      "name": "MALL_ACCOUNT_INVITATION",
+      "w": 650,
+      "h": 891,
+      "x": 3610.1073872421266,
+      "y": -1564.94668965265
+    },
+    {
+      "id": "nm8Q5pyPh5jc",
+      "name": "MALL_ONBOARDING",
+      "w": 650,
+      "h": 817,
+      "x": -280,
+      "y": -1917
+    },
+    {
+      "id": "zm8QIe3T_u2U",
+      "name": "ONBOARDING_QUOTE",
+      "w": 650,
+      "h": 817,
+      "x": 4640,
+      "y": -113.9466896526501
+    },
+    {
+      "id": "zm8QAg5CALq_",
+      "name": "MALL_SERVICE_REQUEST",
+      "w": 650,
+      "h": 780,
+      "x": 1854.4875,
+      "y": 2800.5
+    },
+    {
+      "id": "am8QwASeet15",
+      "name": "STALL_EXPANSION",
+      "w": 650,
+      "h": 484,
+      "x": -471,
+      "y": 2958
+    },
+    {
+      "id": "bm8QHv1GwIgK",
+      "name": "PROMOTION_EMAIL_BLAST",
+      "w": 650,
+      "h": 447,
+      "x": -1090,
+      "y": -1544
+    },
+    {
+      "id": "mm8QF744x7fc",
+      "name": "INQUIRY_CORRECTION",
+      "w": 650,
+      "h": 410,
+      "x": 4420.107387242127,
+      "y": -1113.94668965265
+    },
+    {
+      "id": "zm8QLSixnQYM",
+      "name": "APPLICATION_REVIEW_HISTORY",
+      "w": 650,
+      "h": 373,
+      "x": 1044.4875,
+      "y": 2962
+    },
+    {
+      "id": "bm8QLI4z2VcX",
+      "name": "STALL_EXPANSION_ITEM",
+      "w": 650,
+      "h": 373,
+      "x": -420,
+      "y": 3602
+    },
+    {
+      "id": "am8Q0Zn8714i",
+      "name": "STALL_EXPANSION_FLOOR",
+      "w": 650,
+      "h": 373,
+      "x": -1281,
+      "y": 2958
+    },
+    {
+      "id": "zm8QD4lH0lAh",
+      "name": "INQUIRY_SUBMISSION_DETAILS",
+      "w": 650,
+      "h": 336,
+      "x": 4420.107387242127,
+      "y": -1609.94668965265
+    },
+    {
+      "id": "bm8QWCd5FBAG",
+      "name": "MALL_PAYMENT_CHECKOUT",
+      "w": 650,
+      "h": 299,
+      "x": 3800,
+      "y": 1958
+    },
+    {
+      "id": "zm8QTdq8U~6b",
+      "name": "ONBOARDING_QUOTE_FLOOR",
+      "w": 650,
+      "h": 299,
+      "x": 5230.107387242127,
+      "y": -572.9466896526501
+    },
+    {
+      "id": "zm8QCsCoP.4y",
+      "name": "SUBSCRIPTION_EVENT",
+      "w": 650,
+      "h": 299,
+      "x": 4640,
+      "y": 863.0533103473499
+    },
+    {
+      "id": "bm8Q0mJq.FmZ",
+      "name": "INQUIRY_ACTIVITY",
+      "w": 650,
+      "h": 262,
+      "x": 4420.107387242127,
+      "y": -543.9466896526501
+    },
+    {
+      "id": "mm8QBiK5ojLb",
+      "name": "NODE_MAP_SNAPSHOT",
+      "w": 650,
+      "h": 262,
+      "x": 530,
+      "y": -1508
+    },
+    {
+      "id": "zm8Qy~MfEESQ",
+      "name": "MALL_BILLING_INFORMATION",
+      "w": 650,
+      "h": 262,
+      "x": 530,
+      "y": -1930
+    },
+    {
+      "id": "bm8QhdE9FmF6",
+      "name": "INQUIRY_NOTE",
+      "w": 650,
+      "h": 262,
+      "x": 3930,
+      "y": -2031.94668965265
+    },
+    {
+      "id": "mm8QEry4P0JI",
+      "name": "TENANT_ACCOUNT",
+      "w": 650,
+      "h": 262,
+      "x": 560,
+      "y": -2352
+    },
+    {
+      "id": "nm8Qg0UFdeH7",
+      "name": "NAVAR_RATE_CARD",
+      "w": 650,
+      "h": 225,
+      "x": 5450,
+      "y": 500
+    },
+    {
+      "id": "nm8QiDW3GBuv",
+      "name": "STALL_EXPANSION_EVENT",
+      "w": 650,
+      "h": 225,
+      "x": -1230,
+      "y": 2573
+    },
+    {
+      "id": "zm8Ql3ldP.5Y",
+      "name": "SUBSCRIPTION_TEST_PAYMENT",
+      "w": 650,
+      "h": 225,
+      "x": 4640,
+      "y": 1322.05331034735
+    },
+    {
+      "id": "bm8QXZJ0Tx9o",
+      "name": "MAP_APPLICATION_FLOOR_SOURCE",
+      "w": 650,
+      "h": 225,
+      "x": 170,
+      "y": 1782.5827437800465
+    },
+    {
+      "id": "zm8QUR3tYD6T",
+      "name": "MALL_PAYMONGO_CUSTOMER",
+      "w": 650,
+      "h": 225,
+      "x": -1090,
+      "y": -1929
+    },
+    {
+      "id": "nm8Qwx238OmJ",
+      "name": "THREAD_ADMIN_READ",
+      "w": 650,
+      "h": 188,
+      "x": 1730,
+      "y": -1808
+    },
+    {
+      "id": "bm8QctnEgOlv",
+      "name": "INQUIRY_INBOX_CURSOR",
+      "w": 650,
+      "h": 188,
+      "x": 3120,
+      "y": -1912.94668965265
+    },
+    {
+      "id": "bm8Q4Tzvk8Jo",
+      "name": "INQUIRY_READ_RECEIPT",
+      "w": 650,
+      "h": 188,
+      "x": 4740,
+      "y": -1957.94668965265
+    },
+    {
+      "id": "zm8Qq82SG36k",
+      "name": "INQUIRY_PORTAL_ACCESS",
+      "w": 650,
+      "h": 188,
+      "x": 3930,
+      "y": -2379.94668965265
+    },
+    {
+      "id": "am8Qurwz5CVG",
+      "name": "AGREEMENT_VERSIONS",
+      "w": 650,
+      "h": 188,
+      "x": 5450,
+      "y": 152
+    },
+    {
+      "id": "zm8Q97-ZM-BS",
+      "name": "TRANSITION_GROUP",
+      "w": 650,
+      "h": 188,
+      "x": -1749.8421052631584,
+      "y": 488
+    },
+    {
+      "id": "nm8QbmQK.Yw6",
+      "name": "NODE_MAP_EDITOR_IDENTITY",
+      "w": 650,
+      "h": 151,
+      "x": -810,
+      "y": -330
+    },
+    {
+      "id": "mm8QAG7oTyhq",
+      "name": "MALL_INVITATION_TENANT",
+      "w": 650,
+      "h": 114,
+      "x": 3120,
+      "y": -2186.94668965265
+    },
+    {
+      "id": "nm8Q4~sAyXTo",
+      "name": "ADMIN_ACCOUNT_EMAIL_ATTEMPT",
+      "w": 650,
+      "h": 114,
+      "x": 2260,
+      "y": -2174
+    }
+  ]
+}

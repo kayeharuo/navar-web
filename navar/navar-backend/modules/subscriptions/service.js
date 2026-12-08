@@ -7,23 +7,25 @@ const date = value => value ? new Date(value).toLocaleDateString('en-US', { time
 function checked(result) { if (result.error) throw result.error; return result.data }
 async function listSubscriptions(db) {
   const [malls, contracts, payments, suspensions, tiers, quotes, onboardingRows] = await Promise.all([
-    db.from('mall').select('mall_id,mall_name,mall_city,initial_tier_key,is_subscription_test'),
+    db.from('mall').select('mall_id,mall_name,mall_city,is_subscription_test'),
     db.from('contract').select('*').order('contract_version', { ascending: false }),
     db.from('contract_payment_request').select('*').order('created_at', { ascending: false }),
     db.from('suspension').select('*').order('suspension_suspended_at', { ascending: false }),
     db.from('subscription_tier').select('*'),
-    db.from('onboarding_quote').select('mall_id,amount_cent,status').in('status',['finalized','paid']).order('created_at',{ascending:false}),
-    db.from('mall_onboarding').select('mall_id,onboarding_fee_cent'),
+    db.from('onboarding_quote').select('quote_id,mall_id,amount_cent,status,preferred_tier').order('created_at',{ascending:false}),
+    db.from('mall_onboarding').select('mall_id,quote_id,selected_tier_key,onboarding_fee_cent'),
   ]).then(results => results.map(checked))
   return malls.map(m => {
     const history = contracts.filter(c => c.mall_id === m.mall_id)
     const started=[...history].filter(h=>h.contract_start).sort((a,b)=>new Date(a.contract_start)-new Date(b.contract_start)||a.contract_id-b.contract_id)
     const c = history.find(c => c.contract_is_current)
     const suspension = suspensions.find(s => s.contract_id === c?.contract_id && !s.suspension_lifted_at)
-    const tier = c?.tier_snapshot || tiers.find(t => t.s_tier_id === c?.s_tier_id) || tiers.find(t => t.s_tier_key === m.initial_tier_key) || tiers.find(t => t.s_tier_key === 'basic')
+    const onboarding=onboardingRows.find(o=>o.mall_id===m.mall_id)
+    const quote=quotes.find(q=>q.quote_id===onboarding?.quote_id)
+    const tier = c?.tier_snapshot || tiers.find(t => t.s_tier_id === c?.s_tier_id) || tiers.find(t => t.s_tier_key === (quote?.preferred_tier||onboarding?.selected_tier_key)) || tiers.find(t => t.s_tier_key === 'basic')
     return { id: m.mall_id, name: m.mall_name, city: m.mall_city, tier: tier?.s_tier_label || 'Not selected', isTest: m.is_subscription_test,
       ...subscriptionState(c, suspension), subscriptionStart: date(c?.contract_start), subscriptionEnd: date(c?.contract_end),
-      onboardingFee: (quotes.find(q=>q.mall_id===m.mall_id)?.amount_cent ?? onboardingRows.find(o=>o.mall_id===m.mall_id)?.onboarding_fee_cent) / 100 || null,
+      onboardingFee: ((quote&&['finalized','paid'].includes(quote.status)?quote.amount_cent:null) ?? onboarding?.onboarding_fee_cent) / 100 || null,
       tierInfo: { annualFee: c?.contract_annual_fee ?? tier?.s_tier_annual_fee ?? 0, gracePeriodDays: c?.contract_grace_period_days ?? tier?.s_tier_grace_period_days ?? 0, reinstatementRate: (c?.contract_reinstatement_rate ?? tier?.s_tier_reinstatement_rate ?? 0) * 100 },
       suspension: suspension ? { reason: suspension.suspension_reason, date: date(suspension.suspension_suspended_at), notes: suspension.suspension_notes, penalty: suspension.suspension_penalty_amount || 0 } : null,
       tierHistory: [...started].reverse().map(h => ({ version: `V${started.findIndex(t=>t.contract_id===h.contract_id)+1}`, tier: h.tier_snapshot?.s_tier_label || tiers.find(t => t.s_tier_id === h.s_tier_id)?.s_tier_label, start: date(h.contract_start), end: date(h.contract_end), fee: h.contract_annual_fee, note: h.change_type==='initial'?(h.scheduled?'Scheduled':null):`${titleCase(h.change_type)}${h.scheduled?' (Scheduled)':''}` })),

@@ -19,10 +19,7 @@ CREATE TABLE public.mall (
   mall_latitude double precision CHECK (mall_latitude >= '-90'::integer::double precision AND mall_latitude <= 90::double precision),
   mall_longitude double precision CHECK (mall_longitude >= '-180'::integer::double precision AND mall_longitude <= 180::double precision),
   mall_logo_path text,
-  initial_tier_key text CHECK (initial_tier_key IN ('basic','standard','premium')),
   is_subscription_test boolean NOT NULL DEFAULT false,
-  quoted_store_count integer,
-  quoted_tenant_count integer,
   CONSTRAINT mall_pkey PRIMARY KEY (mall_id)
 );
 CREATE TABLE public.stall_application (
@@ -294,15 +291,6 @@ CREATE TABLE public.wallet (
   CONSTRAINT wallet_pkey PRIMARY KEY (wallet_id),
   CONSTRAINT fk_wallet_mall_id FOREIGN KEY (mall_id) REFERENCES public.mall(mall_id)
 );
-CREATE TABLE public.analytics_hourly_snapshot (
-  hourly_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
-  hourly_date timestamp with time zone NOT NULL,
-  hourly_hour integer NOT NULL,
-  hourly_session_count integer NOT NULL,
-  mall_id bigint NOT NULL,
-  CONSTRAINT analytics_hourly_snapshot_pkey PRIMARY KEY (hourly_id),
-  CONSTRAINT fk_analytics_hourly_snapshot_mall_id FOREIGN KEY (mall_id) REFERENCES public.mall(mall_id)
-);
 CREATE TABLE public.thread_message (
   message_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
   message_sender_type character varying NOT NULL,
@@ -515,16 +503,6 @@ CREATE TABLE public.store_visit (
   CONSTRAINT fk_store_visit_store_id FOREIGN KEY (store_id) REFERENCES public.store(store_id),
   CONSTRAINT fk_store_visit_user_id FOREIGN KEY (user_id) REFERENCES public.app_user(user_id),
   CONSTRAINT fk_store_visit_mall_id FOREIGN KEY (mall_id) REFERENCES public.mall(mall_id)
-);
-CREATE TABLE public.account_invite (
-  a_invite_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
-  a_invite_token character varying NOT NULL,
-  a_invite_expires_at timestamp with time zone NOT NULL,
-  a_invite_is_used boolean NOT NULL,
-  a_invite_created_at timestamp with time zone NOT NULL,
-  admin_id bigint NOT NULL,
-  CONSTRAINT account_invite_pkey PRIMARY KEY (a_invite_id),
-  CONSTRAINT fk_account_invite_admin_id FOREIGN KEY (admin_id) REFERENCES public.admin(admin_id)
 );
 CREATE TABLE public.inquiry (
   inquiry_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
@@ -760,22 +738,6 @@ CREATE TABLE public.application_floor_plan (
   CONSTRAINT application_floor_plan_pkey PRIMARY KEY (app_floor_plan_id),
   CONSTRAINT fk_application_floor_plan_application_id FOREIGN KEY (application_id) REFERENCES public.application(application_id),
   CONSTRAINT fk_application_floor_plan_floor_id FOREIGN KEY (floor_id) REFERENCES public.floor(floor_id)
-);
-CREATE TABLE public.analytics_daily_snapshot (
-  daily_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
-  daily_date timestamp with time zone NOT NULL,
-  daily_total_sessions integer NOT NULL,
-  daily_completed_sessions integer NOT NULL,
-  daily_avg_duration_seconds integer NOT NULL,
-  daily_new_users integer NOT NULL,
-  daily_returning_users integer NOT NULL,
-  daily_top_destination_node_type character varying,
-  daily_revenue double precision NOT NULL,
-  daily_top_store_id bigint,
-  mall_id bigint NOT NULL,
-  CONSTRAINT analytics_daily_snapshot_pkey PRIMARY KEY (daily_id),
-  CONSTRAINT fk_analytics_daily_snapshot_daily_top_store_id FOREIGN KEY (daily_top_store_id) REFERENCES public.store(store_id),
-  CONSTRAINT fk_analytics_daily_snapshot_mall_id FOREIGN KEY (mall_id) REFERENCES public.mall(mall_id)
 );
 CREATE TABLE public.inquiry_message (
   i_message_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
