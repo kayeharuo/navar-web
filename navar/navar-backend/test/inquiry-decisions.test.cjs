@@ -70,7 +70,7 @@ test('approval endpoint accepts a review decision without mall fields and uses t
  const row={inquiry_id:1,inquiry_contact_email:'owner@example.com',inquiry_status:'New',inquiry_updated_at:'2026-10-19T00:00:00Z'}
  let call,linkOptions
  const db={auth:{admin:{async generateLink(options){linkOptions=options;return {data:{user:{id:'00000000-0000-4000-8000-000000000099'},properties:{action_link:'https://example.com/setup'}}}}}},
-  from(table){const q={select(){return q},eq(){return q},update(){return q},order(){return q},limit(){return q},
+  from(table){if(table==='audit_log')return {insert:async()=>({error:null})};const q={select(){return q},eq(){return q},update(){return q},order(){return q},limit(){return q},
    maybeSingle:async()=>({data:table==='inquiry'?row:null}),single:async()=>({data:{i_message_delivery_status:'sent'}}),then(resolve){return Promise.resolve({data:[]}).then(resolve)}};return q},
   async rpc(name,args){call={name,args};return {data:{mall_id:12,message_id:22}}}}
  const app=Fastify();app.decorate('supabase',db)

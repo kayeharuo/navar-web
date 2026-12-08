@@ -298,7 +298,7 @@ export default function InquiriesTab() {
       }), 90000)
       if (!result?.ok) throw new Error('The server did not confirm this decision. Reload the inquiry before retrying.')
       setDecisionNotice(result.warning || (action === 'approve'
-        ? 'Inquiry approved. The setup-link email was accepted by the mail server. Check the recipient inbox and spam folder.'
+        ? 'Inquiry approved. The setup-link email was sent to the mall owner.'
         : 'Inquiry rejected. The notification was submitted to the mail server.'))
       setRevision(value => value + 1)
       setDecision(null)
@@ -461,9 +461,9 @@ export default function InquiriesTab() {
                       <span className="inq-bubble-time">{msg.time}</span>
                     </div>
                     <p className="inq-bubble-text">{msg.text}</p>
-                    {msg.sender === 'admin' && ['pending', 'sending', 'sent', 'unconfirmed'].includes(msg.deliveryStatus) && (
+                    {msg.sender === 'admin' && ['pending', 'sending', 'sent', 'failed', 'unconfirmed'].includes(msg.deliveryStatus) && (
                       <span className="inq-bubble-time" role="status">
-                        {{ pending: 'Email queued', sending: 'Email sending · awaiting confirmation', sent: 'Email accepted by mail server', unconfirmed: 'Email delivery unconfirmed — check the sending inbox before resending' }[msg.deliveryStatus]}
+                        {{ pending: 'Email queued', sending: 'Email sending', sent: 'Email sent', failed:'Email not sent - review delivery history', unconfirmed:'Delivery uncertain - check the sending mailbox' }[msg.deliveryStatus]}
                       </span>
                     )}
                   </div>

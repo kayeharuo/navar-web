@@ -46,8 +46,8 @@ function inquiryEmail({ row, message, link, linkKind, env, sentAt, senderName, r
   MALL_NAME: escapeHtml(row.inquiry_mall_name),
   CONVERSATION: conversation({row,message,senderName,sentAt,mallMessage}),
   ACTION_URL: escapeHtml(action),
-  ACTION_LABEL: link ? (linkKind==='corrections'?'Update inquiry details':'Complete account setup') : 'Reply to NavAR',
-  ACTION_DESCRIPTION: link ? (linkKind==='corrections'?'Update your saved inquiry using this secure link. It expires in 72 hours and can be submitted once.':'Use the button below to securely complete your owner account setup.') : 'You can reply to this email if you have questions about your inquiry.',
+  ACTION_LABEL: link ? (linkKind==='corrections'?'Update inquiry details':linkKind==='portal'?'View your inquiry':'Complete account setup') : 'Reply to NavAR',
+  ACTION_DESCRIPTION: link ? (linkKind==='corrections'?'Update your saved inquiry using this secure link. It expires in 72 hours and can be submitted once.':linkKind==='portal'?'Use this private link to review your estimate and message the NavAR team. Do not share it.':'Use the button below to securely complete your owner account setup. The link works once, and only the newest setup email from NavAR works. Earlier setup links stop working.') : 'You can reply to this email if you have questions about your inquiry.',
   YEAR: String(new Date().getFullYear()),
  }
  return template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {

@@ -14,7 +14,7 @@ test('replies appear before email acceptance, reuse connections, and do not rese
   from(table){
    if(table==='audit_log')return {insert:async()=>({error:null})}
    let update,before=Infinity,filters=[]
-   const q={order(){return q},limit(){return q},select(){return q},eq(k,v){filters.push([k,v]);return q},lt(k,v){before=v;return q},update(v){update=v;return q},
+   const q={range(){return q},gte(){return q},order(){return q},limit(){return q},select(){return q},eq(k,v){filters.push([k,v]);return q},in(k,v){filters.push([k,v,true]);return q},lt(k,v){before=v;return q},update(v){update=v;return q},
     async maybeSingle(){
      const history=[
       {i_message_id:10,inquiry_id:1,i_message_sender_type:'mall',i_message_message:'Old mall message'},
@@ -22,9 +22,9 @@ test('replies appear before email acceptance, reuse connections, and do not rese
       {i_message_id:19,inquiry_id:2,i_message_sender_type:'mall',i_message_message:'Other mall private message'},
       {i_message_id:100,inquiry_id:1,i_message_sender_type:'mall',i_message_message:'Arrived after admin reply'}
      ];
-     return {data:table==='inquiry_message'?history.filter(m=>m.i_message_id<before && filters.every(([k,v])=>m[k]===v)).sort((a,b)=>b.i_message_id-a.i_message_id)[0] || null:row}
-    },async single(){return {data:[...messages.values()].find(m=>filters.every(([k,v])=>m[k]===v))}},
-    then(resolve,reject){return Promise.resolve().then(()=>{assert.equal(table,'inquiry_message');const found=[...messages.values()].filter(m=>filters.every(([k,v])=>m[k]===v));if(update)found.forEach(m=>Object.assign(m,update));return {data:found}}).then(resolve,reject)}}
+     return {data:table==='inquiry_message'?history.filter(m=>m.i_message_id<before && filters.every(([k,v,any])=>any?v.includes(m[k]):m[k]===v)).sort((a,b)=>b.i_message_id-a.i_message_id)[0] || null:row}
+    },async single(){return {data:[...messages.values()].find(m=>filters.every(([k,v,any])=>any?v.includes(m[k]):m[k]===v))}},
+    then(resolve,reject){return Promise.resolve().then(()=>{assert.equal(table,'inquiry_message');const found=[...messages.values()].filter(m=>filters.every(([k,v,any])=>any?v.includes(m[k]):m[k]===v));if(update)found.forEach(m=>Object.assign(m,update));return {data:found}}).then(resolve,reject)}}
    return q
   },
   async rpc(name,args){

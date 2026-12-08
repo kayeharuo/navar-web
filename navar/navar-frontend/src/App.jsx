@@ -270,10 +270,6 @@ export default function App() {
     )
   }
 
-  if (location.pathname === '/application-management-testing') {
-    return <ApplicationManagementTesting />
-  }
-
   if (authLoading || (session && !admin && !accessDenied)) {
     return <div className="login-page" aria-busy="true"><span className="login-spinner login-spinner--dark" aria-label="Loading" /></div>
   }
@@ -284,6 +280,11 @@ export default function App() {
 
   if (!session || !admin) {
     return <LoginPage message={location.state?.message} />
+  }
+
+  // Dev testing tool: only reachable by a signed-in super admin.
+  if (location.pathname === '/application-management-testing') {
+    return <ApplicationManagementTesting />
   }
 
   if (location.pathname.startsWith('/mall-portal/map-applications/')) {

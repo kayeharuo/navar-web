@@ -19,11 +19,15 @@ module.exports = function registerEmailRoutes(app) {
     const malls = checked(await app.supabase.from('mall').select('mall_id,mall_name'))
     const actors = checked(await app.supabase.from('admin').select('admin_id,admin_full_name'))
     const retryReasons = await loadInquiryRetryReasons(app.supabase, rows)
-    return rows.map(r => ({ id: r.email_log_id, timestamp: new Date(r.email_log_sent_at || r.email_log_created_at).toLocaleString('en-US',{timeZone:'Asia/Manila'}), recipient: r.email_log_to_email,
+    // Historical attempts cannot establish that a retry is currently scheduled.
+    return rows.map(r => r.email_log_source_type === 'inquiry' ? { ...view(r), canResend: false,
+      retryUnavailableReason: ['failed','unconfirmed'].includes(r.email_log_status) ? 'Review the current delivery in Inquiry Follow-up. Correction requests need a new link; uncertain emails are not automatically resent.' : null,
+      autoRetry: false } : view(r))
+    function view(r) { return ({ id: r.email_log_id, timestamp: new Date(r.email_log_sent_at || r.email_log_created_at).toLocaleString('en-US',{timeZone:'Asia/Manila'}), recipient: r.email_log_to_email,
       mall: malls.find(m => m.mall_id===r.mall_id)?.mall_name || 'Internal', type: r.email_log_type, triggeredBy: actors.find(a => a.admin_id===r.email_log_triggered_by)?.admin_full_name || 'System (automated)',
       status: ['queued','pending','sending'].includes(r.email_log_status) ? 'pending' : r.email_log_status, body: r.email_log_body, failReason: r.email_log_fail_reason, sender: r.email_log_sender,
       canResend: ['failed','unconfirmed'].includes(r.email_log_status) && !retryReasons.get(r.email_log_id), retryUnavailableReason: retryReasons.get(r.email_log_id) || null, sourceType: r.email_log_source_type, attemptOf: r.email_log_attempt_of,
-    }))
+    }) }
   })
   app.post('/api/email-logs/:id/resend', { config: { rateLimit: { max: 5, timeWindow: '1 minute' } } }, async (request, reply) => {
     const r = checked(await app.supabase.from('email_log').select('*').eq('email_log_id', request.params.id).single())
@@ -38,14 +42,7 @@ module.exports = function registerEmailRoutes(app) {
       return outcome(r, target, response.json())
     }
     if (r.email_log_source_type==='inquiry') {
-      const history=checked(await app.supabase.from('email_log').select('*').eq('email_log_source_type','inquiry').eq('email_log_source_id',r.email_log_source_id))
-      const reasons=await loadInquiryRetryReasons(app.supabase,history)
-      const reason=reasons.get(r.email_log_id)
-      if(reason) return reply.code(409).send({message:reason})
-      const response=await app.inject({method:'POST',url:`/api/inquiry-messages/${Number(r.email_log_source_id)}/retry`,headers:{authorization:request.headers.authorization},payload:{acknowledged:request.body?.acknowledged}})
-      if (response.statusCode >= 400) return reply.code(response.statusCode).send(response.json())
-      const body = response.json()
-      return outcome(r, body.messageId || r.email_log_source_id, body)
+      return reply.code(409).send({ message: 'Review delivery in Inquiry Follow-up before retrying. Email Logs only records each attempt.' })
     }
     const row = checked(await app.supabase.from('email_log').insert({ email_log_type:r.email_log_type,email_log_to_email:r.email_log_to_email,email_log_subject:r.email_log_subject,email_log_body:r.email_log_body,email_log_status:'queued',email_log_sent_at:null,email_log_attempt_of:r.email_log_id,email_log_triggered_by:request.admin.id,mall_id:r.mall_id,email_log_source_type:r.email_log_source_type,email_log_source_id:r.email_log_source_id }).select('email_log_id').single())
     await sendQueued(app.supabase, process.env, { ids: [row.email_log_id] })

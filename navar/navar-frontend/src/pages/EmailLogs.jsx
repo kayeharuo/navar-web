@@ -270,6 +270,7 @@ export default function EmailLogs() {
                           Resend
                         </button>
                       )}
+                      {['failed','unconfirmed'].includes(log.status) && log.autoRetry && <span className="email-retry-note" title="Inquiry emails are retried automatically. A later row records the next attempt.">Auto-retried</span>}
                       {['failed','unconfirmed'].includes(log.status) && log.retryUnavailableReason && <span className="email-retry-note" title={log.retryUnavailableReason}>Resend unavailable</span>}
                     </div>
                   </td>

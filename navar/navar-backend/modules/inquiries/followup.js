@@ -68,8 +68,11 @@ function registerFollowup(app,{db,env,wrap,inquiry,deliver,getTransport,events})
   const data={updatedAt:req.body.updatedAt,acknowledgeUncertain:req.body.acknowledgeUncertain===true,
    ...(action==='corrections'?{reason:text(req.body.reason,3000),tokenHash:hashToken(token)}:{})}
   const result=await call(req,action,data,request)
-  await recordAudit(db,req,{module:'inquiry_management',action:action==='reissue'?'inquiry_setup_link_reissued':'inquiry_correction_requested',mallId:row.mall_id,targetType:'inquiry',targetId:row.inquiry_id,targetName:row.inquiry_mall_name,details:action==='reissue'?'Reissued the owner setup link.':data.reason,metadata:{messageId:result.message_id}})
+  // The decision is saved; a failed audit write must not leave the email unsent.
+  await recordAudit(db,req,{module:'inquiry_management',action:action==='reissue'?'inquiry_setup_link_reissued':'inquiry_correction_requested',mallId:row.mall_id,targetType:'inquiry',targetId:row.inquiry_id,targetName:row.inquiry_mall_name,details:action==='reissue'?'Reissued the owner setup link.':data.reason,metadata:{messageId:result.message_id}}).catch(error=>req.log.warn({inquiryId:row.inquiry_id,code:error.code || 'AUDIT_WRITE_FAILED'},'Inquiry follow-up audit failed'))
   if(result.replayed)return {ok:true,warning:'This request is already saved. Check its delivery history before issuing another link.'}
+  // Nothing has been sent until delivery starts; a failure before then is a definite failure.
+  let delivering=false
   try {
    let link
    if(action==='corrections')link=`${origin}/inquiry-corrections#${token}`
@@ -81,14 +84,17 @@ function registerFollowup(app,{db,env,wrap,inquiry,deliver,getTransport,events})
     if(owner.admin_auth_user_id!==generated.data.user?.id)throw new Error('Owner identity mismatch.')
     link=generated.data.properties.action_link
    }
+   delivering=true
    const warning=await deliver(req,row,result,transport,link,action==='corrections'?'corrections':undefined)
    events.publish(row.inquiry_id)
    return {ok:true,warning,messageId:result.message_id}
   } catch(error) {
-   await db.from('inquiry_message').update({i_message_delivery_status:'unconfirmed'}).eq('i_message_id',result.message_id).eq('i_message_delivery_status','pending')
+   await db.from('inquiry_message').update({i_message_delivery_status:delivering?'unconfirmed':'failed'}).eq('i_message_id',result.message_id).eq('i_message_delivery_status','pending')
    events.publish(row.inquiry_id)
    req.log.warn({inquiryId:row.inquiry_id,code:error.code || 'LINK_DELIVERY_ERROR'},'Inquiry link preparation failed')
-   return {ok:true,warning:'Request saved, but link delivery could not be completed. Check delivery history before reissuing.'}
+   return {ok:true,warning:delivering
+    ? 'Request saved, but link delivery could not be confirmed. Check delivery history before reissuing.'
+    : 'The new link could not be prepared, so no email was sent. Try again in 10 minutes.'}
   }
  }))
 }

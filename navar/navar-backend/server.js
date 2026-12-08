@@ -16,7 +16,9 @@ const registerNodeMapRoutes = require('./modules/nodeMap/routes')
 const { registerAuditLogRoutes } = require('./modules/auditLog/routes')
 const registerSystemSettingsRoutes = require('./modules/systemSettings/routes')
 
-const app = Fastify({ logger: true, bodyLimit: 25 * 1024 * 1024 })
+// Opt-in: only listed proxy IPs may supply X-Forwarded-For, so rate limits see the real client.
+const trustedProxies = (process.env.TRUSTED_PROXY_IPS || '').split(',').map(x => x.trim()).filter(Boolean)
+const app = Fastify({ logger: true, bodyLimit: 25 * 1024 * 1024, ...(trustedProxies.length ? { trustProxy: trustedProxies } : {}) })
 
 const port = Number(process.env.PORT || 3000)
 const host = process.env.HOST || '127.0.0.1'
